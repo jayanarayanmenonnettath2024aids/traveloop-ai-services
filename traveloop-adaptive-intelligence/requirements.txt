@@ -1,0 +1,26 @@
+# Traveloop Adaptive Intelligence Engine
+# Python 3.11+ required
+
+# --- Core Framework ---
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+pydantic-settings==2.2.1
+
+# --- AI Providers ---
+openai==1.30.1
+google-generativeai==0.7.1
+
+# --- HTTP & Async ---
+httpx==0.27.0
+aiohttp==3.9.5
+tenacity==8.3.0          # retry handling
+
+# --- Utilities ---
+python-dotenv==1.0.1
+python-json-logger==2.0.7
+
+# --- Dev / Testing ---
+pytest==8.2.0
+pytest-asyncio==0.23.6
+httpx==0.27.0            # for TestClient

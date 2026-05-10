@@ -1,0 +1,89 @@
+{
+  "info": {
+    "_postman_id": "traveloop-ai-engine-v1",
+    "name": "Traveloop Adaptive Intelligence Engine",
+    "description": "API collection for the Traveloop AI Engine. Import into Postman to test all endpoints.\n\nSet the {{base_url}} variable to http://localhost:8000 for local testing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000", "type": "string"},
+    {"key": "api_v1", "value": "{{base_url}}/api/v1", "type": "string"}
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health",
+        "description": "Verify the AI engine is running and check the configured AI provider."
+      }
+    },
+    {
+      "name": "Personality Intelligence",
+      "item": [
+        {
+          "name": "Analyze Travel Personality",
+          "request": {
+            "method": "POST",
+            "url": "{{api_v1}}/personality/analyze",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"budget_range_usd\": 3000,\n  \"preferred_activities\": [\"hiking\", \"local food\", \"museums\", \"photography\"],\n  \"pace_preference\": \"moderate\",\n  \"luxury_preference\": \"mid_range\",\n  \"group_type\": \"solo\",\n  \"food_interest\": \"high — loves street food and local cuisine\",\n  \"travel_duration_days\": 7,\n  \"additional_notes\": \"First time visiting Southeast Asia\"\n}"
+            },
+            "description": "Classifies traveler into a personality type (Adventure Seeker, Culture Hunter, etc.) with preference weights."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trip Intelligence",
+      "item": [
+        {
+          "name": "Analyze Trip — Basic",
+          "request": {
+            "method": "POST",
+            "url": "{{api_v1}}/intelligence/analyze-trip",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"Bali, Indonesia\",\n  \"trip_duration_days\": 7,\n  \"total_budget_usd\": 3500,\n  \"group_type\": \"solo\",\n  \"group_size\": 1,\n  \"personality_type\": \"Adventure Seeker\",\n  \"pace_preference\": \"moderate\",\n  \"luxury_preference\": \"mid_range\",\n  \"preferred_activities\": [\"hiking\", \"snorkeling\", \"local food\", \"temple visits\"],\n  \"travel_constraints\": [\"vegetarian only\"],\n  \"itinerary\": [\n    {\"day\": 1, \"location\": \"Denpasar\", \"activities\": [\"Airport arrival\", \"Hotel check-in\"], \"estimated_spend\": 150},\n    {\"day\": 2, \"location\": \"Ubud\", \"activities\": [\"Rice terrace walk\", \"Monkey forest\"], \"estimated_spend\": 80},\n    {\"day\": 3, \"location\": \"Kintamani\", \"activities\": [\"Mount Batur sunrise trek\"], \"estimated_spend\": 120}\n  ],\n  \"activities\": [\n    {\"name\": \"Mount Batur Sunrise Trek\", \"day\": 3, \"duration_hours\": 5, \"estimated_cost\": 45, \"location\": \"Kintamani\", \"category\": \"outdoor\"}\n  ],\n  \"disruptions\": [],\n  \"weather_conditions\": []\n}"
+            },
+            "description": "Full trip intelligence analysis. Returns recommendations, budget analysis, adaptations, optimizations, insights, and reasoning."
+          }
+        },
+        {
+          "name": "Analyze Trip — With Disruptions",
+          "request": {
+            "method": "POST",
+            "url": "{{api_v1}}/intelligence/analyze-trip",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"Bali, Indonesia\",\n  \"trip_duration_days\": 7,\n  \"total_budget_usd\": 3500,\n  \"group_type\": \"solo\",\n  \"itinerary\": [\n    {\"day\": 3, \"location\": \"Kintamani\", \"activities\": [\"Mount Batur sunrise trek\"], \"estimated_spend\": 120}\n  ],\n  \"disruptions\": [\n    {\n      \"type\": \"weather\",\n      \"severity\": \"high\",\n      \"description\": \"Heavy rainfall and strong winds — trekking unsafe\",\n      \"affected_day\": 3,\n      \"affected_activity\": \"Mount Batur Sunrise Trek\"\n    }\n  ],\n  \"weather_conditions\": [\n    {\"condition\": \"stormy\", \"affected_days\": [3], \"description\": \"Tropical storm\"}\n  ]\n}"
+            },
+            "description": "Tests the adaptation engine with a weather disruption on Day 3."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trip Summary",
+      "item": [
+        {
+          "name": "Generate Trip Summary",
+          "request": {
+            "method": "POST",
+            "url": "{{api_v1}}/summary/generate",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"Bali, Indonesia\",\n  \"trip_duration_days\": 7,\n  \"total_budget_usd\": 3500,\n  \"highlights\": [\"Mount Batur Sunrise Trek\", \"Ubud Rice Terraces\", \"Tirta Empul Temple\"],\n  \"personality_type\": \"Adventure Seeker\",\n  \"group_type\": \"solo\",\n  \"trip_health_score\": 87.5,\n  \"budget_risk_score\": 42,\n  \"special_notes\": \"Solo female traveler, first time in Bali\"\n}"
+            },
+            "description": "Generates a concise trip summary with headline, highlights, concerns, and action items."
+          }
+        }
+      ]
+    }
+  ]
+}

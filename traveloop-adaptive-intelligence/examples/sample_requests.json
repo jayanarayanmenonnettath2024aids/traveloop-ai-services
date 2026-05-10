@@ -1,0 +1,91 @@
+{
+  "personality_request": {
+    "budget_range_usd": 3000,
+    "preferred_activities": ["hiking", "local food", "cultural sites", "photography"],
+    "pace_preference": "moderate",
+    "luxury_preference": "mid_range",
+    "group_type": "solo",
+    "food_interest": "high — loves street food and local cuisine",
+    "travel_duration_days": 7,
+    "additional_notes": "First time visiting Southeast Asia"
+  },
+  "trip_intelligence_request": {
+    "destination": "Bali, Indonesia",
+    "trip_duration_days": 7,
+    "start_date": "2025-08-01",
+    "total_budget_usd": 3500,
+    "group_type": "solo",
+    "group_size": 1,
+    "personality_type": "Adventure Seeker",
+    "pace_preference": "moderate",
+    "luxury_preference": "mid_range",
+    "preferred_activities": ["hiking", "snorkeling", "local food", "temple visits"],
+    "travel_constraints": ["vegetarian only", "no extreme sports"],
+    "special_interests": ["photography", "solo female travel safety"],
+    "itinerary": [
+      {"day": 1, "location": "Denpasar", "activities": ["Airport arrival", "Hotel check-in", "Seminyak beach walk"], "estimated_spend": 150},
+      {"day": 2, "location": "Ubud", "activities": ["Rice terrace walk", "Monkey forest", "Ubud market"], "estimated_spend": 80},
+      {"day": 3, "location": "Kintamani", "activities": ["Mount Batur sunrise trek", "Volcanic hot springs"], "estimated_spend": 120},
+      {"day": 4, "location": "Amed", "activities": ["Snorkeling", "Japanese shipwreck dive site"], "estimated_spend": 90},
+      {"day": 5, "location": "Ubud", "activities": ["Cooking class", "Tirta Empul temple", "Art gallery"], "estimated_spend": 70},
+      {"day": 6, "location": "Seminyak", "activities": ["Beach clubs", "Sunset at Tanah Lot", "Fine dining"], "estimated_spend": 200},
+      {"day": 7, "location": "Denpasar", "activities": ["Souvenirs", "Airport departure"], "estimated_spend": 60}
+    ],
+    "activities": [
+      {"name": "Mount Batur Sunrise Trek", "day": 3, "duration_hours": 5, "estimated_cost": 45, "location": "Kintamani", "category": "outdoor", "is_bookable": true},
+      {"name": "Ubud Cooking Class", "day": 5, "duration_hours": 3, "estimated_cost": 35, "location": "Ubud", "category": "culinary", "is_bookable": true}
+    ],
+    "budget_breakdown": {
+      "accommodation": 700,
+      "transport": 400,
+      "food": 600,
+      "activities": 500,
+      "shopping": 300,
+      "emergency": 1000
+    },
+    "weather_conditions": [
+      {"condition": "rainy", "affected_days": [4, 5], "description": "Intermittent afternoon showers expected"}
+    ],
+    "disruptions": [],
+    "additional_context": "Solo traveler, first time in Bali, interested in well-reviewed local warungs"
+  },
+  "disruption_example_request": {
+    "destination": "Bali, Indonesia",
+    "trip_duration_days": 7,
+    "start_date": "2025-08-01",
+    "total_budget_usd": 3500,
+    "group_type": "solo",
+    "group_size": 1,
+    "personality_type": "Adventure Seeker",
+    "pace_preference": "moderate",
+    "luxury_preference": "mid_range",
+    "preferred_activities": ["hiking", "snorkeling"],
+    "itinerary": [
+      {"day": 3, "location": "Kintamani", "activities": ["Mount Batur sunrise trek"], "estimated_spend": 120}
+    ],
+    "activities": [],
+    "disruptions": [
+      {
+        "type": "weather",
+        "severity": "high",
+        "description": "Heavy rainfall and strong winds forecast for Day 3 — trekking unsafe",
+        "affected_day": 3,
+        "affected_activity": "Mount Batur Sunrise Trek"
+      }
+    ],
+    "weather_conditions": [
+      {"condition": "stormy", "affected_days": [3], "description": "Tropical storm — trekking unsafe"}
+    ]
+  },
+  "summary_request": {
+    "destination": "Bali, Indonesia",
+    "trip_duration_days": 7,
+    "total_budget_usd": 3500,
+    "highlights": ["Mount Batur Sunrise Trek", "Seminyak Beach", "Ubud Rice Terraces", "Tirta Empul Temple"],
+    "personality_type": "Adventure Seeker",
+    "group_type": "solo",
+    "trip_health_score": 87,
+    "budget_risk_score": 42,
+    "special_notes": "Solo female traveler, first time in Bali"
+  }
+}

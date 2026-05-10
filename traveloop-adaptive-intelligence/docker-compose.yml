@@ -1,0 +1,48 @@
+# ============================================================
+# Traveloop Adaptive Intelligence Engine — Docker Compose
+# ============================================================
+version: "3.9"
+
+services:
+  # ---- AI Intelligence API ----
+  traveloop-ai:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: traveloop-ai-engine
+    ports:
+      - "8000:8000"
+    environment:
+      - AI_PROVIDER=${AI_PROVIDER:-openai}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - APP_ENV=${APP_ENV:-development}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app/app  # live-reload for development
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - traveloop-network
+
+  # ---- Optional: Redis cache (ready-to-enable) ----
+  # Uncomment when Redis caching is needed by the main application.
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: traveloop-redis
+  #   ports:
+  #     - "6379:6379"
+  #   networks:
+  #     - traveloop-network
+
+networks:
+  traveloop-network:
+    driver: bridge
+    name: traveloop-network

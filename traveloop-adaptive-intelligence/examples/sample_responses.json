@@ -1,0 +1,177 @@
+{
+  "personality_response": {
+    "personality_type": "Adventure Seeker",
+    "description": "You thrive on physical challenges and authentic, off-the-beaten-path experiences. You prefer active itineraries that push boundaries, and you find luxury travel too passive for your taste. Your ideal trip combines exhilarating outdoor activities with genuine cultural immersion.",
+    "travel_tags": ["adventure", "outdoors", "authentic", "active", "photography", "solo"],
+    "preference_weights": {
+      "adventure": 0.92,
+      "culture": 0.75,
+      "luxury": 0.22,
+      "food": 0.78,
+      "nature": 0.88,
+      "social": 0.55,
+      "budget_consciousness": 0.65
+    },
+    "recommended_trip_styles": ["Trekking Expeditions", "Adventure Travel", "Cultural Immersion", "Eco Tourism"],
+    "ideal_destinations": ["Nepal", "Bali", "Patagonia", "New Zealand", "Vietnam"],
+    "avoid_patterns": ["All-inclusive resort stays", "Cruise packages", "Tour bus itineraries"],
+    "request_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "generated_at": "2025-08-01T06:00:00Z"
+  },
+  "trip_intelligence_response": {
+    "trip_health_score": 87.5,
+    "trip_health_status": "Excellent",
+    "recommendations": [
+      {
+        "activity": "Mount Batur Sunrise Trek",
+        "reason": "Perfectly matches your adventure seeker profile and photography interest. The sunrise views from 1,717m elevation are iconic and align with your moderate pace preference.",
+        "confidence": 0.94,
+        "confidence_label": "High Confidence",
+        "category": "outdoor",
+        "estimated_cost_usd": 45,
+        "best_day": 3,
+        "tags": ["adventure", "photography", "sunrise", "hiking"]
+      },
+      {
+        "activity": "Tegallalang Rice Terrace Sunrise Walk",
+        "reason": "Iconic Bali UNESCO heritage site ideal for photography seekers. Best visited at dawn to avoid tourist crowds.",
+        "confidence": 0.88,
+        "confidence_label": "High Confidence",
+        "category": "cultural",
+        "estimated_cost_usd": 5,
+        "best_day": 2,
+        "tags": ["photography", "cultural", "nature"]
+      },
+      {
+        "activity": "Tirta Empul Water Temple Ceremony",
+        "reason": "Deep cultural experience aligning with your culture score. As a solo traveler, this offers authentic interaction with locals.",
+        "confidence": 0.82,
+        "confidence_label": "High Confidence",
+        "category": "cultural",
+        "estimated_cost_usd": 15,
+        "best_day": 5,
+        "tags": ["cultural", "spiritual", "authentic"]
+      }
+    ],
+    "budget_analysis": {
+      "risk_score": 42,
+      "risk_level": "Moderate Risk",
+      "estimated_total_spend_usd": 3150,
+      "daily_average_usd": 450,
+      "alerts": [
+        {
+          "day": 6,
+          "alert_type": "discretionary_overspend",
+          "message": "Day 6 in Seminyak is your highest-spend day at $200 estimated. Beach clubs and fine dining can easily exceed this — set a hard limit.",
+          "severity": "medium",
+          "amount_usd": 200
+        }
+      ],
+      "optimization_suggestions": [
+        {
+          "category": "accommodation",
+          "suggestion": "Book your Ubud accommodation in the northern Penestanan area instead of central Ubud to save 25-35% on room rates with equivalent quality.",
+          "potential_saving_usd": 140,
+          "confidence": 0.85
+        },
+        {
+          "category": "transport",
+          "suggestion": "Rent a scooter for Day 4-5 instead of hiring a driver. Saves $40/day and adds flexibility.",
+          "potential_saving_usd": 80,
+          "confidence": 0.78
+        }
+      ],
+      "summary": "Your budget is well-structured with a healthy emergency buffer. The primary risk is Day 6 discretionary spending in Seminyak. With two suggested optimizations, you could save $220, bringing your projected spend to $2,930."
+    },
+    "adaptations": [
+      {
+        "trigger": "Heavy rainfall on Days 4-5 (afternoon showers)",
+        "original_plan": "Snorkeling at Amed on Day 4",
+        "adaptation": "Move snorkeling to morning (7-11am) before afternoon showers. Reschedule afternoon to Amed village walk and fresh fish lunch at local warung.",
+        "affected_day": 4,
+        "impact": "Minimal — snorkeling quality optimal in calm morning waters; avoids afternoon rain entirely.",
+        "confidence": 0.89
+      }
+    ],
+    "optimization_results": [
+      {
+        "area": "route",
+        "suggestion": "Visit Kintamani (Day 3) before Amed (Day 4) — you are already heading east. Current itinerary backtracks through Ubud unnecessarily.",
+        "benefit": "Saves approximately 1.5 hours of driving time over Days 3-4.",
+        "priority": "high",
+        "estimated_saving": "1.5 hours travel time"
+      },
+      {
+        "area": "grouping",
+        "suggestion": "Combine Tirta Empul Temple and Gunung Kawi Temple on Day 5 — they are 2km apart and both in the Tampaksiring area.",
+        "benefit": "Two iconic cultural sites in one morning; afternoon free for cooking class.",
+        "priority": "medium",
+        "estimated_saving": "One additional cultural site at no extra transport cost"
+      }
+    ],
+    "travel_insights": [
+      {
+        "category": "timing",
+        "insight": "Bali's August is peak tourist season. Book Mount Batur trek operator at least 3 weeks in advance to secure a spot at the summit.",
+        "relevance": "Your Day 3 trek is a peak-demand activity that sells out quickly in August.",
+        "actionable": true
+      },
+      {
+        "category": "safety",
+        "insight": "As a solo female traveler, Ubud and Seminyak are very safe and well-equipped for solo travel. Avoid isolated areas after 10pm.",
+        "relevance": "Directly relevant to your solo female travel interest.",
+        "actionable": true
+      },
+      {
+        "category": "cultural",
+        "insight": "August coincides with Galungan and Kuningan festivals (check exact 2025 dates). Villages display elaborate penjor bamboo decorations — exceptional photography opportunity.",
+        "relevance": "Perfect for your photography interest.",
+        "actionable": true
+      }
+    ],
+    "reasoning_summary": [
+      {
+        "decision": "Recommended Mount Batur Sunrise Trek as top recommendation",
+        "reasoning": "Your Adventure Seeker personality profile scored 0.92 on adventure and 0.88 on nature preference. Mount Batur uniquely satisfies both dimensions while aligning with your photography passion. The early morning timing also matches your moderate-to-active pace preference.",
+        "influenced_by": ["personality_type", "preferred_activities", "special_interests"]
+      },
+      {
+        "decision": "Budget risk assessed at 42/100 (Moderate Risk)",
+        "reasoning": "Your $3,500 budget for 7 days in Bali is healthy, but Day 6 Seminyak activities and a $200 estimated daily spend create moderate risk if discretionary spending runs over budget.",
+        "influenced_by": ["total_budget_usd", "itinerary", "budget_breakdown"]
+      }
+    ],
+    "destination": "Bali, Indonesia",
+    "trip_duration_days": 7,
+    "ai_provider_used": "openai",
+    "request_id": "7fa95g74-6828-5673-c4gd-3d074g77bgb7",
+    "generated_at": "2025-08-01T06:00:00Z",
+    "processing_time_ms": 4820.5
+  },
+  "summary_response": {
+    "headline": "7 Days in Bali — Adventure, Culture & Perfect Sunrises",
+    "executive_summary": "Your Bali itinerary is in excellent health with an 87.5/100 trip health score. The mix of Mount Batur trekking, Ubud cultural immersion, and Seminyak beach life perfectly matches your Adventure Seeker profile. With smart booking and two budget optimizations, you're on track for an incredible $3,150 trip well within budget.",
+    "key_highlights": [
+      "Mount Batur Sunrise Trek (Day 3) — crown jewel of the itinerary",
+      "Ubud Rice Terrace photography at dawn (Day 2)",
+      "Tirta Empul water temple ceremony (Day 5)",
+      "Amed snorkeling at the Japanese shipwreck (Day 4)",
+      "Possible Galungan festival village decorations"
+    ],
+    "key_concerns": [
+      "Day 6 Seminyak spending may exceed $200 estimate",
+      "Afternoon rain on Days 4-5 — reschedule outdoor activities to morning"
+    ],
+    "recommendations_count": 3,
+    "trip_health_score": 87.5,
+    "budget_risk_score": 42,
+    "action_items": [
+      "Book Mount Batur trek operator NOW — sells out 3+ weeks in advance in August",
+      "Pre-book Ubud Cooking Class to secure preferred morning slot",
+      "Set a hard $200 spending limit for Day 6 in Seminyak",
+      "Check Galungan festival 2025 dates — may overlap with your visit"
+    ],
+    "request_id": "8gb06h85-7939-6784-d5he-4e185h88chc8",
+    "generated_at": "2025-08-01T06:00:05Z"
+  }
+}
