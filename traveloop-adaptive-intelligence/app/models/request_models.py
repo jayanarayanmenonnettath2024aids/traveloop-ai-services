@@ -16,6 +16,14 @@ from app.models.enums import (
     PacePreference,
     WeatherCondition,
 )
+from app.models.response_models import (
+    RecommendationItem,
+    BudgetAnalysis,
+    AdaptationItem,
+    OptimizationResult,
+    TravelInsight,
+    ReasoningEntry,
+)
 
 
 # ── Shared Sub-models ─────────────────────────────────────────
@@ -169,6 +177,14 @@ class TripIntelligenceRequest(BaseModel):
         None,
         description="Any additional context for the AI engine",
     )
+
+    # -- Existing Results (for partial retries) --
+    existing_recommendations: Optional[List[RecommendationItem]] = Field(None, description="Previously computed recommendations")
+    existing_budget_analysis: Optional[BudgetAnalysis] = Field(None, description="Previously computed budget analysis")
+    existing_adaptations: Optional[List[AdaptationItem]] = Field(None, description="Previously computed adaptations")
+    existing_optimization_results: Optional[List[OptimizationResult]] = Field(None, description="Previously computed optimization results")
+    existing_travel_insights: Optional[List[TravelInsight]] = Field(None, description="Previously computed travel insights")
+    existing_reasoning_summary: Optional[List[ReasoningEntry]] = Field(None, description="Previously computed reasoning summary")
 
     model_config = {
         "json_schema_extra": {

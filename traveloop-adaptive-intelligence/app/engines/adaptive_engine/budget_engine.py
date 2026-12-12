@@ -49,6 +49,9 @@ class BudgetEngine:
                 prompt=prompt,
                 system=BUDGET_SYSTEM_PROMPT,
             )
+            if not raw:
+                logger.error("BudgetEngine: AI returned empty response")
+                return self._fallback_budget_analysis(trip_context)
         except Exception as exc:
             logger.error(f"BudgetEngine AI call failed: {exc}")
             return self._fallback_budget_analysis(trip_context)

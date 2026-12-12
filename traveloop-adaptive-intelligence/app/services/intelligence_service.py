@@ -16,19 +16,12 @@ logger = get_logger(__name__)
 # Singleton engine instance (no DB, no state — safe to share)
 _orchestration_engine = OrchestrationEngine()
 
+# Simple in-memory cache to avoid redundant AI calls during demo
+_analysis_cache = {}
 
 class IntelligenceService:
     """
     Service layer for trip intelligence analysis.
-
-    Responsibilities:
-        - Accepts validated request models from routes
-        - Delegates to OrchestrationEngine
-        - Handles any service-level concerns (logging, monitoring)
-
-    Integration Note:
-        To integrate into the main Traveloop backend, instantiate this
-        service and call analyze_trip() from your route handler.
     """
 
     async def analyze_trip(
@@ -36,13 +29,21 @@ class IntelligenceService:
     ) -> TripIntelligenceResponse:
         """
         Run full adaptive intelligence analysis on a trip.
-
-        Args:
-            request: Validated TripIntelligenceRequest.
-
-        Returns:
-            TripIntelligenceResponse with all AI engine outputs.
         """
+        # Create a simple cache key based on destination, duration, and budget
+        cache_key = f"{request.destination}_{request.trip_duration_days}_{request.total_budget_usd}_{request.personality_type}"
+        
+        if cache_key in _analysis_cache:
+            logger.info("IntelligenceService: Cache hit", extra={"cache_key": cache_key})
+            # Return a copy with a new request_id and current timestamp
+            cached_res = _analysis_cache[cache_key]
+            import copy
+            from app.utils.helpers import utcnow_iso, generate_request_id
+            new_res = copy.deepcopy(cached_res)
+            new_res.request_id = generate_request_id()
+            new_res.generated_at = utcnow_iso()
+            return new_res
+
         logger.info(
             "IntelligenceService: starting analysis",
             extra={
@@ -53,6 +54,10 @@ class IntelligenceService:
         )
 
         response = await _orchestration_engine.analyze_trip(request)
+
+        # Cache the result if it was successful
+        if len(response.recommendations) > 0 or response.trip_health_score > 0:
+            _analysis_cache[cache_key] = response
 
         logger.info(
             "IntelligenceService: analysis complete",
